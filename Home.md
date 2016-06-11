@@ -25,10 +25,16 @@ It's important to note that spring batch projects power is in configuration, and
 * XML based configuration (Classic)
 * Annotation based configuration
 
-Surfing the web I appreciate that there are tons of examples in xml based configuration but not from annotated configuration, this is the purpose of examples,show with annotations how to make batch processes.
+>Surfing the web I appreciate that there are tons of examples in xml based configuration but not from annotated configuration, this is the purpose of examples,show with annotations how to make batch processes.
 
 All configuration is annotation based, that means not xml configuration is present,instead was created a properties file that contains all configuration properties:
 * paths to import or export files
 * database properties
 
 We can create more properties if our jobs grow up.
+
+***
+
+#### Project structure
+
+![structure](http://shoecillo.drivehq.com/images/ProjectStructure.png)
