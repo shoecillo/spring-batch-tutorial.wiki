@@ -122,3 +122,26 @@ In import directory are 3 files:
 * `persons.xml` - Input xml for read
 
 ***
+
+## Java
+
+### Packages
+
+I divided the application in this packages:
+
+![packages](http://shoecillo.drivehq.com/images/packages.png)
+
+Maybe for this example not is very useful this division because in each package only is 1 file, but for more complex job it's a good guide.
+
+#### How Spring-batch works
+
+`com.sh.app.Application` class is the main class of application, only register application as spring-boot regular project. 
+
+There is `@ComponentScan` annotation, we scan `com.sh.config` package, where are all configuration classes.
+
+`com.sh.config.*` classes configure jobs,steps and tasks.It`s divided in db,readers,writers and batch packages:
+
+* `db` package contains the databases configuration, we could need more than 1 data source (i.e: copy one table in other db)
+* `readers` package contains methods for read from source (xml,jdbc,txt,csv)
+* `writers` package contains methods for write to source (xml,jdbc,txt,csv)
+* `batch` package contains the jobs and steps flow configuration
