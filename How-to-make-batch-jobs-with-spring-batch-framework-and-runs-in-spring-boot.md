@@ -1,6 +1,7 @@
-#### Welcome to the spring-batch-tutorial wiki
+### How to make batch jobs with spring-batch framework and runs in spring-boot.
 
-This project shows how to make batch jobs with spring-batch framework and runs in spring-boot.
+####Introduction
+
 A batch process usually is a process with large amount of data, this concept is called 'Job'.
 Each Job is processed for a concept called 'Step'.
 A Step is an operation that want to run for:
