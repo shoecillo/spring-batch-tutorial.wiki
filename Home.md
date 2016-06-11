@@ -145,3 +145,10 @@ There is `@ComponentScan` annotation, we scan `com.sh.config` package, where are
 * `readers` package contains methods for read from source (xml,jdbc,txt,csv)
 * `writers` package contains methods for write to source (xml,jdbc,txt,csv)
 * `batch` package contains the jobs and steps flow configuration
+
+`com.sh.model` contains Java Beans that represent one data row.
+
+`com.sh.processor` contains the logic applies for each row in each step u want to run, for that, this package is outside config package.
+
+`com.sh.notification` contains the listeners for stream task results
+
