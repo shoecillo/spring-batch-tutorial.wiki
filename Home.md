@@ -16,7 +16,7 @@ In this examples we go to learn to build:
 
 ***
 
-#### How to make batch jobs with spring-batch framework and runs in spring-boot.
+### How to make batch jobs with spring-batch framework and runs in spring-boot.
 
 Now we know what is a Batch process go to specific point, in this examples, we go to learn [spring-batch](http://projects.spring.io/spring-batch/), that is part of [Spring framework](https://projects.spring.io/spring-framework/) and this examples is based on spring maven archetype (build over it)
 
@@ -35,13 +35,14 @@ We can create more properties if our jobs grow up.
 
 ***
 
-#### Project structure
+### Project structure
 
 ![structure](http://shoecillo.drivehq.com/images/ProjectStructure.png)
 
 Image above represents all project resources, is a maven project, go to see pom.xml file:
 
-`<?xml version="1.0" encoding="UTF-8"?>
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
@@ -86,4 +87,38 @@ Image above represents all project resources, is a maven project, go to see pom.
             </plugin>
         </plugins>
     </build>  
-</project>`
+</project>
+```
+Here we can see the parent project used for this example:
+* org.springframework.boot:spring-boot-starter-parent
+
+Here we can see the libraries that we can use in the project:
+* `org.springframework.boot:spring-boot-starter-batch` is main library for run jobs
+* `org.hsqldb:hsqldb` is in-memory database hsqldb (Could be Derby or h2)
+* `org.springframework:spring-oxm` is spring xml support
+* `mysql:mysql-connector-java` is mysql connector (Could be any database vendor)
+
+Only with this small pom we can build all examples, if you need any libraries you can include it in pom for use it.
+
+Project have 2 main directories:
+* `src/main/java` - Java source
+* `src/main/resources` - Resources(properties, xml,etc)
+
+***
+
+### Resources
+
+We need some resources for run jobs, in this examples are:
+
+![resources](http://shoecillo.drivehq.com/images/resources.png)
+
+In root directory are 2 files:
+* `schema-all.sql` - SQL script for init in-memory database.Suffix -all can be replaced for any vendor(h2,Derby...),if is -all check it automatically.
+* `application.properties` - Configuration properties (Paths,database configurations...)
+
+In import directory are 3 files:
+* `persons.csv` - Input csv for read
+* `persons.txt` - Input txt for read
+* `persons.xml` - Input xml for read
+
+***
